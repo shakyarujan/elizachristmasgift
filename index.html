@@ -953,7 +953,8 @@
     <main class="container" id="container">
         <section class="workshop-card" id="workshop">
             <div class="year-badge" id="year-badge">
-                <span id="year-label"></span><span class="chapter" id="chapter-label"></span>
+                <span id="year-label"></span>
+                <span class="chapter" id="chapter-label"></span>
             </div>
 
             <!-- 1. Greeting + gift -->
@@ -1060,15 +1061,19 @@
                 title: "Merry Christmas, {name}",
                 emoji: "❄️❤️🎁",
                 message: `
-Remember last year's little gift box? Well, it came back. Turns out this website wanted to become a *tradition*.
+Christmas has a little magic of its own, and I wanted to make sure you had a small piece of it waiting for you every year. 🎄🎁
 
-So here's the deal: every December, this page will change a little. New games, new message, same friend on the other side of the screen wishing you well.
+Maybe a year ago, we were already friends, or maybe we were just strangers who hadn't crossed paths. Who knows where life would have taken us? But one thing I knew was that I wanted to prepare something special, so that no matter where life takes us or how much things change, you would never miss your little Christmas gift 🎁.
 
-For {year}, I hope you get the good kind of tired: from laughing too much, from long walks, from days that were actually worth it.
+So here's the deal: every December, this page will change a little. New games, a new message, and the same friend on the other side of the screen wishing you well 😊.
 
-And for {nextYear} I wish you more *peace*, more *small wins*, and at least one moment where you stop and think, “okay, this is nice.”
+For {year}, I hope you get the good kind of tired: from laughing too much, from long walks, from beautiful memories, and from days that were actually worth it.
 
-Chapter {chapter} of many. ✨
+And for {nextYear}, I wish you more peace, more wins 🥇, more reasons to smile 😄, and at least one moment where you stop and think, "Okay, this is nice. Life is beautiful."
+
+No matter how much time passes, I hope this little surprise reminds you that someone took a moment to make your Christmas a little more special.
+
+Here's to more Christmases, more memories, and more little surprises. 🥰✨
 `
             },
 
@@ -1112,7 +1117,7 @@ If we opened a time capsule from the very first one, I think a few things would 
 
 But some things haven't changed. I'm still wishing you a good Christmas. I'm still glad we're *friends*. And I'm still hoping the next year treats you gently.
 
-So let's put this one in the capsule too: *Christmas {year}, you were doing better than you think.* 📸
+So let's put this one in the capsule too: *Merry Christmas {year}, you were doing better than you think.* 📸
 `
             },
 
@@ -1166,12 +1171,12 @@ Wishing you a {year} full of *warm moments*, and a {nextYear} that's kind to you
 
         const christmasExperiences = {
             2026: {
-                chapter: "A New Chapter",
+                chapter: "",
                 greeting: "Hi, {name} 👋",
                 greetingMessage: "A magical box has arrived for you… again? 👀",
                 giftLines: ["Hmm… it's heavier than last year 🤔", "Wait. Did it just giggle? 👀"],
                 introTitle: "A New Chapter ✨",
-                introMessage: "Last Christmas was just the prologue. This year the story continues, but first: three tiny games. No studying required.",
+                introMessage: "Last Christmas was just the beginning. This year, the story continues, but first: three tiny games. No studying required 😂😂😂",
                 starHint: "Place the North Star to start the games 🌟",
                 games: [
                     {
@@ -1207,7 +1212,7 @@ Wishing you a {year} full of *warm moments*, and a {nextYear} that's kind to you
                     title: "Head Elf, officially! 🏆",
                     message: "Santa watched all of it and is promoting you, effective immediately."
                 },
-                revealMessage: "Chapter one is ready. Go on, open it 🎁",
+                revealMessage: "You'r gift is ready. Go on, open it 🎁",
                 theme: {
                     bgTop: "#020111", bgBottom: "#101429",
                     accent: "#ffd700", button: "#d42426", glow: "rgba(255, 215, 0, 0.3)",
@@ -1512,9 +1517,10 @@ Wishing you a {year} full of *warm moments*, and a {nextYear} that's kind to you
 
         function renderExperience(exp)
         {
-            const chapterText = `Chapter ${chapterNumber}${exp.chapter ? " · " + exp.chapter : ""}`;
+            // const chapterText = `Chapter ${chapterNumber}${exp.chapter ? " · " + exp.chapter : ""}`;
+            const chapterText = `${exp.chapter ? " · " + exp.chapter : ""}`;
             document.title = `A Christmas Gift for ${recipient} 🎄`;
-            $("year-label").textContent = `Christmas ${experienceYear} ✨`;
+            $("year-label").textContent = `Merry Christmas ${experienceYear} ✨`;
             $("chapter-label").textContent = chapterText;
             $("greeting").textContent = fill(exp.greeting);
             $("greeting-message").textContent = fill(exp.greetingMessage);
@@ -1531,7 +1537,7 @@ Wishing you a {year} full of *warm moments*, and a {nextYear} that's kind to you
             const finalYear = $("final-year");
             finalYear.innerHTML = "";
             const y = document.createElement("span");
-            y.textContent = `Christmas ${experienceYear} ✨`;
+            y.textContent = `Merry Christmas ${experienceYear} ✨`;
             const c = document.createElement("span");
             c.className = "chapter";
             c.textContent = chapterText;
